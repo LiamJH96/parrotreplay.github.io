@@ -21,7 +21,8 @@
 <link rel="sitemap" type="application/xml" href="/sitemap.xml">
 
 <!-- Preload critical assets -->
-<link rel="preload" as="image" href="logo-full.webp" fetchpriority="high">
+<link rel="preload" as="image" href="logo-full.webp" imagesrcset="logo-full-small.webp 360w, logo-full.webp 580w" imagesizes="(max-width:900px) 150px, 190px" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/dmsans/v17/rP2Hp2ywxg089UriCZOIHQ.woff2" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://cdn-cookieyes.com">
@@ -33,6 +34,7 @@
 <meta property="og:title" content="Parrot Replay — Instant Audio Capture & Replay for Gamers">
 <meta property="og:description" content="Capture and replay voice clips in real time, trim them quickly, and apply playback effects like pitch, speed, reverse, and wobble. Built for gamers and creators.">
 <meta property="og:image" content="https://parrotreplay.com/og-image.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Parrot Replay — Instant Voice Capture & Replay for Gamers">
@@ -140,7 +142,7 @@
     {"@type": "Question", "name": "Is there a free trial?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A 14-day free trial is available on first launch. No payment is required for the app itself. VB-Audio Virtual Cable is included for the default setup. An optional A+B upgrade is available for cleaner voice separation."}},
     {"@type": "Question", "name": "Do I need any special hardware or additional software?", "acceptedAnswer": {"@type": "Answer", "text": "No. Parrot Replay works entirely with your keyboard, no Stream Deck or specialist hardware required. VB-Audio Virtual Cable is included for the default setup. For cleaner voice separation, an optional A+B driver is available as an upgrade."}},
     {"@type": "Question", "name": "Will I lose my recordings if I reinstall the app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Reinstalling the app will not remove your recordings or favorites as long as your app data folder is not deleted. Note that reinstalling Windows will remove your files unless you back them up first. PRO users can export their full setup before reinstalling."}},
-    {"@type": "Question", "name": "Does this work with all games and apps?", "acceptedAnswer": {"@type": "Answer", "text": "In most cases, yes. Parrot Replay works with any app that routes audio through standard Windows audio devices."}},
+    {"@type": "Question", "name": "Does this work with all games and apps?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in most cases. If your app lets you choose your microphone, Parrot Replay will work with it."}},
     {"@type": "Question", "name": "How do I get support?", "acceptedAnswer": {"@type": "Answer", "text": "You can join the Discord server for help or contact support@parrotreplay.com"}}
   ]
 }
@@ -262,113 +264,9 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
   .ham{display:flex}
 }
 </style>
+<link rel="stylesheet" href="hero/hero.css?v=4">
+<script defer src="hero/hero.js?v=9"></script>
 <style>
-.hero{position:relative;padding:150px 0 140px;overflow:hidden;text-align:center;min-height:100vh;display:flex;align-items:center}
-.hero::before{
-  content:'';position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse 900px 600px at 50% 0%,rgba(57,255,20,.07),transparent 60%),
-    linear-gradient(180deg,#050506 0%,#08090a 100%);
-  z-index:0;
-}
-#hero-signal{position:absolute;inset:0;z-index:0;opacity:.55}
-.hero .w{position:relative;z-index:2;width:100%;transform-origin:50% 42%}
-
-.hero-flash{position:fixed;inset:0;z-index:9998;background:radial-gradient(ellipse 60% 60% at 50% 42%,rgba(230,255,235,.95),rgba(57,255,20,.5) 35%,transparent 72%);opacity:0;pointer-events:none}
-.hero-flash.fire{animation:hero-flash-burst 1.8s cubic-bezier(.16,1,.3,1) forwards}
-@keyframes hero-flash-burst{
-  0%{opacity:0}
-  5%{opacity:1}
-  100%{opacity:0}
-}
-.hero.hero-ready .w{animation:hero-shake 1.4s cubic-bezier(.16,1,.3,1) both}
-@keyframes hero-shake{
-  0%{transform:scale(1.09) translate3d(0,10px,0)}
-  40%{transform:scale(1.03) translate3d(0,3px,0)}
-  100%{transform:scale(1) translate3d(0,0,0)}
-}
-
-.hero-logo-wrap{display:flex;justify-content:center;margin-bottom:32px;position:relative}
-.hero-logo-ring{position:absolute;top:50%;left:50%;width:260px;height:260px;transform:translate(-50%,-50%) scale(1);border-radius:50%;border:1.5px solid rgba(57,255,20,.7);opacity:0;pointer-events:none}
-.hero.hero-ready .hero-logo-ring{animation:ring-burst 1.8s cubic-bezier(.16,1,.3,1) .1s both}
-.hero.hero-ready .hero-logo-ring.r2{animation:ring-burst 1.8s cubic-bezier(.16,1,.3,1) .35s both}
-@keyframes ring-burst{
-  0%{opacity:.9;transform:translate(-50%,-50%) scale(.6)}
-  100%{opacity:0;transform:translate(-50%,-50%) scale(3.6)}
-}
-.hero-logo{filter:drop-shadow(0 0 40px rgba(57,255,20,.4));width:260px;height:260px;position:relative}
-
-.hero h1{font-size:clamp(2.5rem,5.6vw,4.6rem);margin:0 auto 40px;max-width:16ch;letter-spacing:-.03em;perspective:800px}
-.hl{display:inline-block;opacity:0;transform:translateY(.5em) rotateX(-40deg) scale(1.15);filter:blur(6px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),filter .9s cubic-bezier(.16,1,.3,1)}
-.hl.accent{color:var(--sig)}
-.hero.hero-ready .hl{opacity:1;transform:none;filter:blur(0)}
-
-.hero-noline{display:flex;flex-wrap:wrap;justify-content:center;gap:.5em 1.1em;font-size:clamp(1.05rem,2vw,1.3rem);color:var(--t2);max-width:56ch;margin:0 auto 56px;perspective:600px}
-.hero-noline b{color:var(--t1);font-weight:700}
-.hero-noword{
-  display:inline-block;opacity:0;filter:blur(4px);
-  transform:scale(1.7);
-}
-.hero.hero-noline-in .hero-noword{
-  animation:noword-condense .5s cubic-bezier(.22,1,.36,1) forwards;
-}
-.hero.hero-noline-in .hero-noword:nth-child(1){animation-delay:0s}
-.hero.hero-noline-in .hero-noword:nth-child(2){animation-delay:.1s}
-.hero.hero-noline-in .hero-noword:nth-child(3){animation-delay:.2s}
-@keyframes noword-condense{
-  0%{opacity:0;filter:blur(4px);transform:translateY(0) scale(1.7)}
-  100%{opacity:1;filter:blur(0px);transform:translateY(0) scale(1)}
-}
-/* Once condense has finished, lock in the resting state as plain (non-animated) CSS —
-   so there's nothing left to "restart from 0%" when the bop animation toggles on and off. */
-.hero.hero-noline-in .hero-noword.settled{
-  animation:none;
-  opacity:1;filter:blur(0px);transform:translateY(0) scale(1);
-}
-
-.hero.hero-noline-in .hero-noword.settled.bop{animation:noword-bop .5s cubic-bezier(.45,0,.55,1) both}
-@keyframes noword-bop{
-  0%{opacity:1;filter:blur(0px);transform:translateY(0) scale(1)}
-  50%{opacity:1;filter:blur(0px);transform:translateY(-16px) scale(1.1)}
-  100%{opacity:1;filter:blur(0px);transform:translateY(0) scale(1)}
-}
-
-/* Fly-through phrase stage — sits in the same spot the compact line will settle into.
-   Transparent background, so the rest of the hero stays visible the whole time.
-   Each phrase is one continuous animation (far → sharp → past); phrases are launched
-   staggered so the next is already approaching while the last is still flying past —
-   a continuous stream, never a stop-start. */
-.hero-zoomstage{
-  position:relative;
-  height:0;
-  display:flex;align-items:center;justify-content:center;
-  pointer-events:none;
-  overflow:visible;
-  perspective:900px;
-}
-.hero-zoomstage.active{height:auto;min-height:1.6em}
-.zoomword{
-  position:absolute;left:50%;top:50%;
-  font-family:var(--sans);font-weight:800;letter-spacing:-.02em;
-  font-size:clamp(1.6rem,4.4vw,2.6rem);
-  color:var(--t1);white-space:nowrap;
-  opacity:0;filter:blur(0px);
-  transform:translate(-50%,-50%) translateZ(-900px) scale(.15);
-  animation-fill-mode:forwards;
-  animation-timing-function:linear;
-}
-.zoomword b{color:var(--sig)}
-.zoomword[data-i="0"]{animation-name:zoomword-stream}
-.zoomword[data-i="1"]{animation-name:zoomword-stream}
-.zoomword[data-i="2"]{animation-name:zoomword-stream}
-@keyframes zoomword-stream{
-  0%{opacity:0;filter:blur(10px);transform:translate(-50%,-50%) translateZ(-900px) scale(.15)}
-  22%{opacity:1;filter:blur(0px)}
-  55%{opacity:1;filter:blur(0px);transform:translate(-50%,-50%) translateZ(0px) scale(1)}
-  100%{opacity:0;filter:blur(7px);transform:translate(-50%,-50%) translateZ(480px) scale(2.3)}
-}
-
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:56px;position:relative}
 .cta{display:inline-flex;align-items:center;gap:9px;padding:15px 28px;border-radius:9px;font-weight:700;font-size:.95rem;transition:transform .2s,filter .2s,background .2s,border-color .2s,box-shadow .2s}
 .cta-main{background:var(--sig);color:#04140a;box-shadow:0 0 0 0 rgba(57,255,20,.5);position:relative}
 .cta-main:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 8px 30px -4px rgba(57,255,20,.4)}
@@ -387,45 +285,6 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
   75%{width:100%;opacity:1}
   100%{width:100%;opacity:0}
 }
-.hero-meta{display:flex;gap:40px;flex-wrap:wrap;justify-content:center}
-.hero-meta-item{
-  display:flex;flex-direction:column;gap:3px;align-items:center;
-  position:relative;opacity:0;
-  clip-path:inset(0 100% 0 0);
-}
-.hero-meta-item.pop{animation:meta-reveal .6s cubic-bezier(.4,0,.2,1) forwards}
-@keyframes meta-reveal{
-  0%{opacity:0;clip-path:inset(0 100% 0 0)}
-  1%{opacity:1}
-  70%{clip-path:inset(0 0% 0 0)}
-  100%{opacity:1;clip-path:inset(0 0% 0 0)}
-}
-.hero-meta-item .n{font-family:var(--mono);font-weight:700;font-size:1.5rem;color:var(--t1);position:relative}
-.hero-meta-item .l{font-size:.78rem;color:var(--t3)}
-.hero-meta-item::before{
-  content:'';position:absolute;top:0;bottom:0;left:0;width:2px;
-  background:var(--sig);box-shadow:0 0 10px var(--sig),0 0 20px rgba(57,255,20,.5);
-  opacity:0;pointer-events:none;
-}
-.hero-meta-item.pop::before{animation:meta-scanbar .6s cubic-bezier(.4,0,.2,1) forwards}
-@keyframes meta-scanbar{
-  0%{left:0;opacity:1}
-  70%{left:100%;opacity:1}
-  85%{opacity:1}
-  100%{left:100%;opacity:0}
-}
-.hero-meta-item .n::after{
-  content:'';position:absolute;inset:-6px -10px;border-radius:6px;
-  background:radial-gradient(ellipse,rgba(57,255,20,.5),transparent 70%);
-  opacity:0;pointer-events:none;
-}
-.hero-meta-item.pop .n::after{animation:meta-lockflash .45s ease-out .38s forwards}
-@keyframes meta-lockflash{
-  0%{opacity:0;transform:scale(.7)}
-  40%{opacity:1;transform:scale(1.15)}
-  100%{opacity:0;transform:scale(1.3)}
-}
-
 /* Download button icon-morph — the closing beat of the whole sequence, grounded in what the
    button actually does: the arrow lifts up and drops down into the tray with real weight and
    a small bounce on landing, the tray flashes as it "catches" it, then the whole button gives
@@ -463,24 +322,6 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
   45%{transform:scale(1.06)}
   100%{transform:scale(1)}
 }
-.hero-logo-wrap{
-  opacity:0;transform:scale(.25);filter:blur(3px);
-  transition:opacity .8s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1),filter .8s cubic-bezier(.16,1,.3,1);
-}
-.hero-ctas{
-  opacity:0;transform:translateY(20px);
-  transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);
-}
-.hero.hero-ready .hero-logo-wrap{opacity:1;transform:scale(1);filter:blur(0);transition-delay:0s}
-.hero.hero-noline-in .hero-ctas.show{opacity:1;transform:none}
-
-@media(max-width:900px){
-  .hero{padding:130px 0 64px;min-height:auto}
-  .hero-logo{width:180px;height:180px}
-  .hero-logo-ring{width:180px;height:180px}
-  .hero-noline{gap:.4em .8em}
-}
-
 .sec{padding:120px 0}
 .sec-alt{background:var(--panel)}
 .sec-line{border-top:1px solid var(--line)}
@@ -1194,18 +1035,8 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
   .topnav{top:60px;max-height:calc(100dvh - 60px);overflow-y:auto;visibility:hidden;backdrop-filter:none}
   .topnav.on{visibility:visible}
   .nav-indicator{display:none}
-  .hero{padding:88px 0 36px;min-height:0}
-  .hero-logo-wrap{margin-bottom:18px}
-  .hero-logo{width:112px;height:112px;filter:none}
-  .hero h1{font-size:clamp(2rem,7vw,3.4rem);line-height:1.12;max-width:20ch;margin-bottom:18px;perspective:none}
-  .hero h1 .accent{color:var(--sig)}
-  .hero-noline{font-size:.9rem;line-height:1.5;gap:4px 12px;margin-bottom:22px;perspective:none}
-  .hero-ctas{display:grid;grid-template-columns:1.15fr 1fr;gap:10px;max-width:440px;margin:0 auto 24px}
   .cta{justify-content:center;padding:13px 12px;min-height:48px;font-size:.875rem;line-height:1.4}
   .cta svg{flex-shrink:0}
-  .hero-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:440px;margin:auto}
-  .hero-meta-item .n{font-size:clamp(1rem,4vw,1.4rem)}
-  .hero-meta-item .l{font-size:.7rem;line-height:1.4}
   .sec,.dl-sec{padding:44px 0}
   .sec-head{margin-bottom:24px}
   .sec-head h2{font-size:clamp(1.65rem,5.6vw,2.25rem);line-height:1.15}
@@ -1329,28 +1160,6 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
   /* Keep the original motion language, with short transform/opacity effects. */
   [data-r]{opacity:0;transform:translateY(14px);filter:none;transition:opacity .42s ease-out,transform .42s cubic-bezier(.22,1,.36,1)}
   [data-r].v{opacity:1;transform:none;filter:none}
-  .hero.hero-ready .w{animation:mobile-hero-arrive 1.1s ease-out both}
-  .hero-logo-wrap{opacity:0;transform:scale(.88);filter:none;transition:opacity .9s ease-out,transform 1.1s cubic-bezier(.22,1,.36,1)}
-  .hero.hero-ready .hero-logo-wrap{filter:none}
-  .hero-logo-ring{width:112px;height:112px}
-  .hero.hero-ready .hero-logo-ring{animation:mobile-ring-burst 1.5s ease-out .1s both}
-  .hero.hero-ready .hero-logo-ring.r2{animation-delay:.25s}
-  .hl{transform:translateY(9px);filter:none;transition:opacity 1.05s ease-out,transform 1.05s ease-out}
-  .hero.hero-ready .hl{filter:none}
-  .hero-ctas,.hero.hero-noline-in .hero-ctas.show{opacity:1;transform:none}
-  .hero.hero-ready .hero-ctas{animation:mobile-rise .6s ease-out both}
-  .hero-meta-item{clip-path:none}
-  .hero-meta-item.pop{animation:mobile-rise .6s ease-out both}
-  .hero-meta-item:nth-child(2){animation-delay:.08s}
-  .hero-meta-item:nth-child(3){animation-delay:.16s}
-  .hero-meta-item::before,.hero-meta-item .n::after{display:none}
-  .hero-zoomstage,.hero-zoomstage.active{height:0;min-height:0;perspective:none}
-  .zoomword{top:20px;font-size:clamp(1.1rem,5vw,1.6rem);filter:none;max-width:100%}
-  .zoomword[data-i]{animation-name:mobile-phrase-flight}
-  .hero-noword{transform:translateY(6px);filter:none}
-  .hero.hero-noline-in .hero-noword{animation-name:mobile-rise;animation-duration:.45s}
-  .hero.hero-noline-in .hero-noword.settled.bop{animation:mobile-word-bop .42s ease-in-out both}
-  #hero-signal{width:100%;height:100%;opacity:.4}
   #demo-heading .dw{filter:none;transform:translateY(9px);transition:opacity .35s ease-out,transform .35s ease-out}
   .sec-head.demo-in #demo-heading .dw{filter:none}
   .demo-screen-wrap{opacity:0;transform:scale(.9) rotate(-360deg)}
@@ -1366,8 +1175,6 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
   .iface-shard.assembled{filter:none;transition:transform .38s cubic-bezier(.16,1,.3,1),opacity .28s ease-out}
   .iface-shard.scattering{filter:none;transition:transform .25s ease-in,opacity .22s ease-in}
   .iface-panel.active.in{transition:opacity .25s ease-out,transform .25s ease-out}
-  .hero-flash{position:absolute;top:60px;bottom:auto;height:440px;z-index:1}
-  .hero-flash.fire{animation:mobile-flash .55s ease-out both}
   .iface-flash.pulse{animation:mobile-flash .25s ease-out both}
   .demo-screen-glow,.iface-glow,.pricing-glow,.cinema-noise{display:none}
   .motion-offscreen,.motion-offscreen *,.motion-offscreen *::before,.motion-offscreen *::after,
@@ -1377,28 +1184,20 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
   .iface-stage>img.mobile-interface-image{width:100%;height:100%;object-fit:contain}
 }
 @keyframes mobile-flash{0%,100%{opacity:0}20%{opacity:.16}}
-@keyframes mobile-hero-arrive{from{transform:translateY(5px)}to{transform:none}}
-@keyframes mobile-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@keyframes mobile-ring-burst{from{opacity:.65;transform:translate(-50%,-50%) scale(.85)}to{opacity:0;transform:translate(-50%,-50%) scale(1.9)}}
-/* Continuous approach and fly-through: transform never holds at a resting frame. */
-@keyframes mobile-phrase-flight{0%{opacity:0;transform:translate(-50%,-50%) scale(.15)}22%{opacity:1}55%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.8)}}
-@keyframes mobile-word-bop{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes mobile-screen-in{from{opacity:0;transform:scale(.9) rotate(-360deg)}to{opacity:1;transform:none}}
 @media(min-width:601px) and (max-width:900px){
   .w{padding-inline:28px}
   .mode-cards{grid-auto-columns:calc(50% - 6px)}
   .pc-grid{grid-auto-columns:46%}
-  .hero-logo{width:140px;height:140px}
 }
 @media(max-width:360px){
   .brand{font-size:.85rem;gap:6px}
   .nav-dl{font-size:.72rem;padding:10px 8px}
   .nav-dl svg{display:none}
-  .hero-ctas .cta{font-size:.78rem;gap:6px;padding-inline:8px}
   .iface-detail{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
-  [data-r],.hero-logo-wrap,.hero-ctas,.hero-noword,.hero-meta-item,.hl,.demo-screen-wrap{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
+  [data-r],.demo-screen-wrap{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
 }
 </style>
 
@@ -1417,6 +1216,19 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
   .tier-bar p{grid-column:1 / -1;grid-row:2;min-width:0;white-space:nowrap;font-size:clamp(.65rem,2.9vw,.78rem)}
 }
 </style>
+<link rel="stylesheet" href="polish/polish.css?v=2">
+<script defer src="polish/polish.js?v=2"></script>
+<link rel="stylesheet" href="polish/section.css?v=2">
+<script defer src="polish/section.js?v=2"></script>
+<link rel="stylesheet" href="polish/system.css?v=2">
+<link rel="stylesheet" href="polish/demo-download.css?v=4">
+<link rel="stylesheet" href="polish/pricing.css?v=2">
+<link rel="stylesheet" href="polish/overhaul.css?v=3">
+<link rel="stylesheet" href="polish/faq.css?v=2">
+<link rel="stylesheet" href="polish/flow.css?v=7">
+<link rel="stylesheet" href="polish/final-desktop.css?v=1">
+<link rel="stylesheet" href="polish/mobile.css?v=3">
+<script defer src="polish/mobile.js?v=3"></script>
 </head>
 <body id="top">
 <a href="#main" class="skip-link">Skip to content</a>
@@ -1424,7 +1236,7 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
 <!-- ═══ NAV ═══ -->
 <header class="topbar" id="nav" role="banner">
   <nav class="w topbar-in" aria-label="Main navigation">
-    <a href="#top" class="brand" aria-label="Parrot Replay home"><img class="logo-spin" src="logo.webp" srcset="logo-small.png 52w, logo.webp 380w" sizes="24px" alt="" width="24" height="24">Parrot Replay</a>
+    <a href="#top" class="brand" aria-label="Parrot Replay home"><img class="logo-spin" src="logo.webp" srcset="logo-small.webp 52w, logo.webp 380w" sizes="24px" alt="" width="24" height="24">Parrot Replay</a>
     <div class="spacer"></div>
     <div class="topnav" id="topnav">
       <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
@@ -1453,37 +1265,33 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
 <main id="main">
 
 <!-- ═══ HERO ═══ -->
-<div class="hero-flash" id="hero-flash" aria-hidden="true"></div>
-<section class="hero" aria-label="Hero">
-  <canvas id="hero-signal" aria-hidden="true"></canvas>
-  <div class="w">
-    <div class="hero-logo-wrap">
-      <span class="hero-logo-ring r1" aria-hidden="true"></span>
-      <span class="hero-logo-ring r2" aria-hidden="true"></span>
-      <img src="logo-full.webp" alt="Parrot Replay" fetchpriority="high" decoding="async" width="260" height="260" class="hero-logo">
+<script>/* hero: arm the intro sequence only on the first view of this session (and never for reduced motion) */(function(){var d=document.documentElement;window.__HX_ONCE=false;/* review mode: plays on every load. Set true to play once per session. */try{if((!window.__HX_ONCE||!sessionStorage.getItem('pr-hero-seen'))&&!matchMedia('(prefers-reduced-motion:reduce)').matches)d.classList.add('hx-anim')}catch(e){if(!matchMedia('(prefers-reduced-motion:reduce)').matches)d.classList.add('hx-anim')}})();</script>
+<section class="hx" id="hx" aria-label="Hero">
+  <div class="hx-stage" aria-hidden="true"><canvas id="hx-fx"></canvas></div>
+  <div class="hx-in">
+    <div class="hx-par hx-par-logo">
+      <div class="hx-logo-wrap">
+        <i class="hx-halo" aria-hidden="true"></i>
+        <img src="logo-full.webp" srcset="logo-full-small.webp 360w, logo-full.webp 580w" sizes="(max-width:900px) 150px, 190px" alt="Parrot Replay" fetchpriority="high" decoding="async" width="260" height="260" class="hx-logo">
+      </div>
     </div>
-    <h1 id="hero-h1">Catch it. Replay it.<br><span class="accent">Instantly.</span></h1>
-    <div class="hero-zoomstage" id="hero-zoomstage" aria-hidden="true"></div>
-    <p class="hero-noline">
-      <span class="hero-noword">No <b>Stream Deck</b>.</span>
-      <span class="hero-noword">No <b>Voicemeeter</b>.</span>
-      <span class="hero-noword">No <b>complex setup</b>.</span>
+    <h1 id="hero-h1" class="hx-h1"><span class="hx-wm"><span class="hx-w">Catch</span></span> <span class="hx-wm"><span class="hx-w">it.</span></span> <br class="hx-brm"><span class="hx-wm"><span class="hx-w">Replay</span></span> <span class="hx-wm"><span class="hx-w">it.</span></span><br><span class="hx-wm"><span class="hx-w accent hx-glint">Instantly.</span></span></h1>
+    <p class="hx-noline">
+      <span class="hx-noword">No <b>Stream Deck</b>.</span>
+      <span class="hx-noword">No <b>Voicemeeter</b>.</span>
+      <span class="hx-noword">No <b>complex setup</b>.</span>
     </p>
-    <div class="hero-ctas">
+    <div class="hx-ctas">
       <a href="#download" class="cta cta-main" id="hero-download-cta">
-        <span class="cta-catch-flash" aria-hidden="true"></span>
-        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="position:relative;z-index:1;overflow:visible">
-          <path class="dl-tray" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-          <g class="dl-arrow"><path d="M7 10l5 5 5-5M12 15V3"/></g>
-        </svg>
-        <span style="position:relative;z-index:1">Download Now</span>
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="overflow:visible" aria-hidden="true"><path class="dl-tray" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><g class="dl-arrow"><path d="M7 10l5 5 5-5M12 15V3"/></g></svg>
+        <span>Download Now</span>
       </a>
-      <a href="#pricing" class="cta cta-ghost"><span class="cta-ghost-sweep" aria-hidden="true"></span><span class="cta-ghost-label">View Pricing</span></a>
+      <a href="#pricing" class="cta cta-ghost"><span class="cta-ghost-label">View Pricing</span></a>
     </div>
-    <div class="hero-meta">
-      <div class="hero-meta-item"><span class="n">131MB</span><span class="l">install size</span></div>
-      <div class="hero-meta-item"><span class="n">14 days</span><span class="l">free trial</span></div>
-      <div class="hero-meta-item"><span class="n">9</span><span class="l">profiles on PRO</span></div>
+    <div class="hx-meta">
+      <div class="hx-meta-item"><span class="n">131MB</span><span class="l">install size</span></div>
+      <div class="hx-meta-item"><span class="n">14 days</span><span class="l">free trial</span></div>
+      <div class="hx-meta-item"><span class="n">9</span><span class="l">profiles on PRO</span></div>
     </div>
   </div>
 </section>
@@ -1507,7 +1315,7 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
             <button type="button" class="yt-facade" id="yt-facade" onclick="loadYT()" aria-label="Play Parrot Replay demo video" onkeydown="if(event.key==='Enter'||event.key===' ')loadYT()">
               <picture>
                 <source media="(max-width:600px)" srcset="https://i.ytimg.com/vi/22fOqUZeLiU/sddefault.jpg">
-                <img id="demo-thumb" src="https://i.ytimg.com/vi/22fOqUZeLiU/maxresdefault.jpg" alt="Parrot Replay Demo Video" loading="lazy" decoding="async">
+                <img id="demo-thumb" src="https://i.ytimg.com/vi/22fOqUZeLiU/maxresdefault.jpg" alt="Parrot Replay Demo Video" loading="lazy" fetchpriority="low" decoding="async">
               </picture>
               <div class="yt-play-btn" aria-hidden="true">
                 <span class="yt-play-ring"></span>
@@ -1617,7 +1425,25 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
           <p>Keep separate hotkeys, clips, and settings for each game or squad. Switch instantly.</p>
         </div>
       </div>
+        <article class="more-card" data-spot>
+          <span class="more-tag">Standard and PRO</span>
+          <h3>Custom Audio</h3>
+          <p>Import your own audio files into any profile slot. Drag and drop or browse, and pick the profile and slot they go into.</p>
+          <ul class="more-fmt" aria-label="Supported formats"><li>WAV</li><li>MP3</li><li>OGG</li><li>FLAC</li><li>M4A</li></ul>
+        </article>
+        <article class="more-card" data-spot>
+          <span class="more-tag more-tag--pro">PRO</span>
+          <h3>Remix Lab</h3>
+          <p>Part of the Trim Editor. Bring recordings together from different slots and profiles, give each its own effect, and end up with one combined recording.</p>
+        </article>
+        <article class="more-card" data-spot>
+          <span class="more-tag">New &middot; Standard and PRO</span>
+          <h3>VoxJam</h3>
+          <p>Turns an existing voice clip into a beat-driven remix, started with a hotkey you assign yourself in the editor. Styles: Classic, Bass Drop and Random.</p>
+        </article>
+      
     </div>
+
   </div>
 </section>
 
@@ -1633,15 +1459,12 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
     <div class="iface-split" data-r>
       <div class="iface-visual">
         <div class="iface-glow" id="iface-glow" aria-hidden="true"></div>
-        <div class="iface-frame">
-          <div class="iface-stage" id="iface-stage" role="region" aria-label="Interface screenshots" aria-roledescription="carousel">
-            <div class="iface-flash" id="iface-flash" aria-hidden="true"></div>
+        <div class="iface-tilt" id="iface-tilt">
+          <div class="iface-stack" id="iface-stack" role="group" aria-label="Interface screenshots">
+            <figure class="iface-card" data-idx="0" data-pos="0"><img src="interface.webp" srcset="interface-960.webp 960w, interface.webp 1402w" sizes="(max-width:900px) 90vw, 640px" alt="Parrot Replay main interface" width="1402" height="1032" loading="lazy" decoding="async"></figure>
+            <figure class="iface-card" data-idx="1" data-pos="1"><img src="interface_2.webp" srcset="interface_2-960.webp 960w, interface_2.webp 1402w" sizes="(max-width:900px) 90vw, 640px" alt="Parrot Replay hotkey editor" width="1402" height="1032" loading="lazy" decoding="async"></figure>
+            <figure class="iface-card" data-idx="2" data-pos="2"><img src="interface_3.webp" srcset="interface_3-960.webp 960w, interface_3.webp 1402w" sizes="(max-width:900px) 90vw, 640px" alt="Parrot Replay trim editor" width="1402" height="1032" loading="lazy" decoding="async"></figure>
           </div>
-        </div>
-        <div style="display:none" aria-hidden="true">
-          <img id="iface-src-0" src="interface.webp" alt="Parrot Replay main interface">
-          <img id="iface-src-1" src="interface_2.webp" alt="Parrot Replay hotkey editor">
-          <img id="iface-src-2" src="interface_3.webp" alt="Parrot Replay trim editor">
         </div>
       </div>
 
@@ -1793,7 +1616,7 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
     </div>
 
     <div class="pricing-tier-group std">
-    <div class="tier-bar tier-bar--std" data-r><span class="emoji"><img src="standard_license.png" alt="" width="32" height="32" loading="lazy" decoding="async"></span><div><h3>Standard License</h3><p>Everything you need to get started · 3 profiles included</p></div></div>
+    <div class="tier-bar tier-bar--std" data-r><span class="emoji"><img src="standard_license-64.webp" alt="" width="32" height="32" loading="lazy" decoding="async"></span><div><h3>Standard License</h3><p>Everything you need to get started · 3 profiles included</p></div></div>
     <div class="pc-grid" data-r>
       <div class="pc">
         <span class="pc-badge">Most Popular</span>
@@ -1824,7 +1647,7 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
     </div>
 
     <div class="pricing-tier-group pro">
-    <div class="tier-bar tier-bar--pro" data-r><span class="emoji"><img src="pro_license.png" alt="" width="32" height="32" loading="lazy" decoding="async"></span><div><h3>PRO License</h3><p>Everything in Standard · 9 profiles · Export & import</p></div></div>
+    <div class="tier-bar tier-bar--pro" data-r><span class="emoji"><img src="pro_license-64.webp" alt="" width="32" height="32" loading="lazy" decoding="async"></span><div><h3>PRO License</h3><p>Everything in Standard · 9 profiles · Export & import</p></div></div>
     <div class="pc-grid" data-r>
       <div class="pro-wrap">
         <div class="pro-inner">
@@ -1875,30 +1698,43 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
 <section id="download" class="dl-sec sec-line" aria-labelledby="download-heading">
   <div class="dl-spotlight" aria-hidden="true"></div>
   <div class="w">
-    <div class="dl-card" data-r>
-      <p class="dl-card-eyebrow">Free to try · No account needed</p>
-      <h2 id="download-heading">Download <span class="accent">Parrot Replay</span></h2>
-      <p class="dl-card-sub">Download, install, and start replaying instantly</p>
-      <div class="dl-pills">
-        <span class="dl-pill"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Windows 10 / 11</span>
-        <span class="dl-pill"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>131 MB</span>
-        <span class="dl-pill"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Version 1.2.0</span>
-        <span class="dl-pill"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>14-Day Free Trial</span>
+    <div class="dl-card dl-stepped" data-r>
+      <div class="dl-head">
+        <p class="dl-card-eyebrow"><span class="dl-eb"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Free to try</span><span class="dl-trial">14-Day Free Trial</span><span class="dl-eb"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>No account needed</span></p>
+        <h2 id="download-heading">Download <span class="accent">Parrot Replay</span></h2>
+        <p class="dl-card-sub">Download, install, and start replaying instantly</p>
       </div>
-      <a href="https://downloads.parrotreplay.com/Parrot_Replay_Setup_1.2.0.exe" class="cta cta-main">
+      <ol class="dl-flow">
+        <li class="dl-step dl-step--main">
+          <span class="dl-step-n" aria-hidden="true">1</span>
+          <h3>Download</h3>
+          <a href="https://downloads.parrotreplay.com/Parrot_Replay_Setup_1.2.0.exe" class="cta cta-main">
         <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
         Download for Windows
       </a>
-      <div class="dl-hints">
-        <p class="dl-hint">
+          <div class="dl-pills">
+          <span class="dl-pill"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>Version 1.2.0</span>
+          <span class="dl-pill"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>131 MB</span>
+          <span class="dl-pill"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Windows 10 / 11</span>
+        </div>
+        </li>
+        <li class="dl-step">
+          <span class="dl-step-n" aria-hidden="true">2</span>
+          <h3>Install</h3>
+          <p class="dl-hint">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="11" x2="12" y2="17"/><circle cx="12" cy="7.5" r="0.8" fill="currentColor" stroke="none"/></svg>
+          <span>Windows may show a warning on first launch<br><span class="dl-hint-line">Click <span class="dl-hint-em">"More info"</span> then <span class="dl-hint-em">"Run anyway"</span></span></span>
+        </p>
+        </li>
+        <li class="dl-step">
+          <span class="dl-step-n" aria-hidden="true">3</span>
+          <h3>Set up</h3>
+          <p class="dl-hint">
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span>Setup takes minutes, we guide you through it</span>
         </p>
-        <p class="dl-hint">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="11" x2="12" y2="17"/><circle cx="12" cy="7.5" r="0.8" fill="currentColor" stroke="none"/></svg>
-          <span>Windows may show a warning on first launch<br>Click <span class="dl-hint-em">"More info"</span> then <span class="dl-hint-em">"Run anyway"</span></span>
-        </p>
-      </div>
+        </li>
+      </ol>
     </div>
 
     <div class="dl-discord" data-r>
@@ -1911,9 +1747,8 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
       </div>
       <div class="dl-discord-bottom">
         <div class="dl-discord-stat">
-          <span class="dl-discord-dot" aria-hidden="true"></span>
-          <span class="dl-discord-num" id="dc-member-count">—</span>
-          <span class="dl-discord-label dc-stat-label">members</span>
+          <div class="dc-stat"><span class="dl-discord-dot" aria-hidden="true"></span><span class="dl-discord-num" id="dc-member-count">—</span><span class="dl-discord-label dc-stat-label">online now</span></div>
+          <div class="dc-stat" id="dc-members-wrap" hidden><span class="dl-discord-num" id="dc-total-count">—</span><span class="dl-discord-label">members</span></div>
         </div>
         <a href="https://discord.gg/AcsHvGAqG2" target="_blank" rel="noopener noreferrer" class="dl-discord-btn">Join Discord</a>
       </div>
@@ -1980,7 +1815,7 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
   <div class="w">
     <div class="foot-row">
       <div class="foot-logo-wrap">
-        <div class="foot-logo"><img class="logo-spin" src="logo.webp" srcset="logo-small.png 52w, logo.webp 380w" sizes="22px" alt="" width="22" height="22" loading="lazy" decoding="async">Parrot Replay</div>
+        <div class="foot-logo"><img class="logo-spin" src="logo.webp" srcset="logo-small.webp 52w, logo.webp 380w" sizes="22px" alt="" width="22" height="22" loading="lazy" decoding="async">Parrot Replay</div>
         <a href="mailto:support@parrotreplay.com" class="foot-email">support@parrotreplay.com</a>
       </div>
       <ul class="foot-socials" aria-label="Social media">
@@ -2067,171 +1902,6 @@ window.addEventListener('scroll',()=>nv.classList.toggle('pin',scrollY>50),{pass
   update();
 })();
 
-(function(){
-  var hero = document.querySelector('.hero');
-  var h1 = document.getElementById('hero-h1');
-  var flash = document.getElementById('hero-flash');
-  if(!hero || !h1) return;
-  var mobileHero=matchMedia('(max-width:900px)').matches;
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){
-    hero.classList.add('hero-ready','hero-noline-in');
-    hero.querySelector('.hero-ctas').classList.add('show');
-    hero.querySelectorAll('.hero-noword').forEach(function(word){word.classList.add('settled');});
-    hero.querySelectorAll('.hero-meta-item').forEach(function(item){item.classList.add('pop');});
-    return;
-  }
-
-  var frag = document.createDocumentFragment();
-  var nodes = Array.from(h1.childNodes);
-  var letterIndex = 0;
-  var totalLetters = 0;
-  nodes.forEach(function(node){
-    if(node.nodeType === 3){ totalLetters += node.textContent.replace(/\s/g,'').length; }
-    else if(node.nodeName === 'SPAN'){ totalLetters += node.textContent.replace(/\s/g,'').length; }
-  });
-
-  function wrapText(text, container, accentClass){
-    text.split('').forEach(function(ch){
-      if(ch === ' '){
-        container.appendChild(document.createTextNode(' '));
-        return;
-      }
-      var span = document.createElement('span');
-      span.className = 'hl' + (accentClass ? ' accent' : '');
-      span.textContent = ch;
-      var delay = (mobileHero ? .45 : 1.5) + letterIndex * ((mobileHero ? 1.7 : 1.8) / Math.max(totalLetters,1));
-      span.style.transitionDelay = delay.toFixed(3) + 's';
-      container.appendChild(span);
-      letterIndex++;
-    });
-  }
-
-  nodes.forEach(function(node){
-    if(node.nodeType === 3){
-      wrapText(node.textContent, frag, false);
-    } else if(node.nodeName === 'BR'){
-      frag.appendChild(document.createElement('br'));
-    } else if(node.nodeName === 'SPAN'){
-      wrapText(node.textContent, frag, true);
-    }
-  });
-  h1.innerHTML = '';
-  h1.appendChild(frag);
-
-  requestAnimationFrame(function(){
-    requestAnimationFrame(function(){
-      if(flash) flash.classList.add('fire');
-      hero.classList.add('hero-ready');
-      if(mobileHero) hero.querySelectorAll('.hero-meta-item').forEach(function(item){item.classList.add('pop');});
-    });
-  });
-
-  var stage = document.getElementById('hero-zoomstage');
-  var phrases = [
-    'No <b>Stream&nbsp;Deck</b>.',
-    'No <b>Voicemeeter</b>.',
-    'No <b>complex&nbsp;setup</b>.'
-  ];
-  var STAGE_START = mobileHero ? 3200 : 3900;
-  var FLIGHT_MS = mobileHero ? 2000 : 2300;
-  var STAGGER_MS = mobileHero ? 1050 : 1200;
-
-  function runZoomStage(){
-    if(!stage){ settleNoline(); return; }
-    stage.classList.add('active');
-    phrases.forEach(function(html, i){
-      setTimeout(function(){
-        var el = document.createElement('div');
-        el.className = 'zoomword';
-        el.setAttribute('data-i', i);
-        el.style.animationDuration = FLIGHT_MS + 'ms';
-        el.innerHTML = html;
-        stage.appendChild(el);
-        el.addEventListener('animationend', function(){ el.remove(); });
-      }, i * STAGGER_MS);
-    });
-    setTimeout(function(){
-      stage.classList.remove('active');
-      settleNoline();
-    }, (phrases.length - 1) * STAGGER_MS + FLIGHT_MS);
-  }
-
-  function settleNoline(){
-    hero.classList.add('hero-noline-in');
-
-    var words = hero.querySelectorAll('.hero-noword');
-    var CONDENSE_MS = mobileHero ? 700 : 850;
-    var BOP_GAP = mobileHero ? 220 : 280;
-    setTimeout(function(){
-      words.forEach(function(w){ w.classList.add('settled'); });
-
-      words.forEach(function(w, i){
-        setTimeout(function(){
-          void w.offsetWidth;
-          w.classList.add('bop');
-          w.addEventListener('animationend', function handler(e){
-            if(e.animationName !== 'noword-bop') return;
-            w.classList.remove('bop');
-            w.removeEventListener('animationend', handler);
-          });
-        }, i * BOP_GAP);
-      });
-
-      var lastBopEnd = (words.length - 1) * BOP_GAP + 550;
-      setTimeout(revealDownload, lastBopEnd + 250);
-    }, CONDENSE_MS);
-  }
-
-  function revealDownload(){
-    var ctas = hero.querySelector('.hero-ctas');
-    if(ctas) ctas.classList.add('show');
-    setTimeout(function(){
-      igniteCta(revealPricing);
-    }, 350);
-  }
-
-  function revealPricing(){
-    var sweep = document.querySelector('.cta-ghost-sweep');
-    if(sweep){
-      sweep.classList.remove('run');
-      void sweep.offsetWidth;
-      sweep.classList.add('run');
-    }
-    setTimeout(revealStats, 1250);
-  }
-
-  function revealStats(){
-    var metaItems = hero.querySelectorAll('.hero-meta-item');
-    var META_GAP = 131;
-    metaItems.forEach(function(item, mi){
-      setTimeout(function(){
-        void item.offsetWidth;
-        item.classList.add('pop');
-      }, mi * META_GAP);
-    });
-  }
-
-  function igniteCta(onComplete){
-    var btn = document.getElementById('hero-download-cta');
-    if(!btn){ if(onComplete) onComplete(); return; }
-
-    void btn.offsetWidth;
-    btn.classList.add('dl-drop');
-
-    var DROP_MS = 620;
-    setTimeout(function(){
-      btn.classList.remove('dl-drop');
-      void btn.offsetWidth;
-      btn.classList.add('dl-pulse');
-      setTimeout(function(){
-        btn.classList.remove('dl-pulse');
-        if(onComplete) onComplete();
-      }, 380);
-    }, DROP_MS);
-  }
-
-  setTimeout(runZoomStage, STAGE_START);
-})();
 
 (function(){
   var btn=document.getElementById('ham-btn');
@@ -2447,301 +2117,65 @@ document.querySelectorAll('[data-r]').forEach(el=>io.observe(el));
   }
 })();
 
-(function(){
-  var canvas = document.getElementById('hero-signal');
-  if(!canvas) return;
-  var particleMobile=matchMedia('(max-width:900px)');
-  var particleReduce=matchMedia('(prefers-reduced-motion:reduce)');
-  var ctx = canvas.getContext('2d');
-  if(!ctx) return;
-  var lastDraw=0;
-  var W, H, t = 0, visible = true, rafId = null;
-  var pts = [];
-  var NUM = 36;
-  var BURST_NUM = 60;
-
-  function rand(a,b){ return a + Math.random()*(b-a); }
-
-  function setup(){
-    var sect = canvas.closest('section');
-    var dpr = Math.min(window.devicePixelRatio || 1,particleMobile.matches ? 1.25 : 2);
-    NUM=particleMobile.matches ? 12 : 36;
-    BURST_NUM=particleMobile.matches ? 16 : 60;
-    var cssW = sect.offsetWidth, cssH = sect.offsetHeight;
-    canvas.style.width=cssW+'px';canvas.style.height=cssH+'px';
-    canvas.width = Math.round(cssW*dpr);
-    canvas.height = Math.round(cssH*dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    W = cssW; H = cssH;
-    pts = [];
-    var cx = W/2, cy = H*0.4;
-    for(var i=0;i<BURST_NUM;i++){
-      var ang = rand(0,Math.PI*2);
-      var speed = rand(0.8,3.6);
-      pts.push({
-        x: cx, y: cy,
-        vx: Math.cos(ang)*speed, vy: Math.sin(ang)*speed,
-        r: rand(0.8,2.2),
-        alpha: rand(0.5,1),
-        mode:'burst', life:0, maxLife: rand(80,140)
-      });
-    }
-    for(var j=0;j<NUM;j++){
-      pts.push({
-        x: rand(0,W), y: rand(0,H),
-        r: rand(0.6,1.8),
-        vy: rand(-0.06,-0.18),
-        drift: rand(-0.15,0.15),
-        phase: rand(0,Math.PI*2),
-        alpha: 0, targetAlpha: rand(0.15,0.55),
-        mode:'ambient'
-      });
-    }
-  }
-
-  function draw(now){
-    if(!visible || document.hidden || particleReduce.matches){ rafId=null; return; }
-    if(particleMobile.matches && now-lastDraw<1000/24){rafId=requestAnimationFrame(draw);return;}
-    lastDraw=now;
-    t++;
-    ctx.clearRect(0,0,W,H);
-    for(var i=0;i<pts.length;i++){
-      var p = pts[i];
-      if(p.mode === 'burst'){
-        p.life++;
-        p.x += p.vx; p.y += p.vy;
-        p.vx *= 0.96; p.vy *= 0.96;
-        var fade = Math.max(0, 1 - p.life/p.maxLife);
-        ctx.beginPath();
-        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-        ctx.fillStyle = 'rgba(57,255,20,'+(p.alpha*fade)+')';
-        ctx.fill();
-      } else {
-        if(p.alpha < p.targetAlpha) p.alpha += 0.004;
-        p.y += p.vy;
-        p.x += Math.sin(t*0.01 + p.phase) * p.drift;
-        if(p.y < -10){ p.y = H+10; p.x = rand(0,W); }
-        ctx.beginPath();
-        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-        ctx.fillStyle = 'rgba(57,255,20,'+p.alpha+')';
-        ctx.fill();
-      }
-    }
-    rafId = requestAnimationFrame(draw);
-  }
-
-  var sect = canvas.closest('section');
-  if(sect && 'IntersectionObserver' in window){
-    new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        visible = e.isIntersecting;
-        if(visible && !rafId) rafId = requestAnimationFrame(draw);
-      });
-    }, {threshold:0}).observe(sect);
-  }
-
-  setup();
-  var resizeTimer;
-  window.addEventListener('resize',function(){clearTimeout(resizeTimer);resizeTimer=setTimeout(setup,150);});
-  function resumeParticles(){
-    if(document.hidden || particleReduce.matches){if(rafId)cancelAnimationFrame(rafId);rafId=null;}
-    else if(visible && !rafId){lastDraw=0;rafId=requestAnimationFrame(draw);}
-  }
-  document.addEventListener('visibilitychange',resumeParticles);
-  particleReduce.addEventListener('change',resumeParticles);
-  resumeParticles();
-})();
 
 (function(){
-  var stage = document.getElementById('iface-stage');
-  if(!stage) return;
-  var indexBtns = Array.prototype.slice.call(document.querySelectorAll('.iface-index-btn'));
-  var panels = Array.prototype.slice.call(document.querySelectorAll('.iface-panel'));
-  var glow = document.getElementById('iface-glow');
-  var flash = document.getElementById('iface-flash');
-  var glowPositions = ['-60px', '30px', '-110px'];
-  var srcs = ['#iface-src-0', '#iface-src-1', '#iface-src-2'];
+  /* interface: layered screenshots + tabs */
+  var root = document.querySelector('.iface-split');
+  if(!root) return;
+  var cards = [].slice.call(root.querySelectorAll('.iface-card'));
+  var tabs = [].slice.call(root.querySelectorAll('.iface-index-btn'));
+  var panels = [].slice.call(root.querySelectorAll('.iface-panel'));
+  var visual = root.querySelector('.iface-visual');
+  var tilt = document.getElementById('iface-tilt');
+  var reduce = matchMedia('(prefers-reduced-motion:reduce)');
+  var fine = matchMedia('(hover:hover) and (pointer:fine)');
+  var n = cards.length, cur = 0, timer = null, hovering = false, seen = false;
 
-  var motionQuery=matchMedia('(prefers-reduced-motion:reduce)');
-  var interfaceMobile=matchMedia('(max-width:900px)');
-  var interfaceVisible=false;
-  var userPaused=false;
-  var still=document.createElement('img');
-  still.className='mobile-interface-image';still.decoding='async';
-  still.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:none';
-  stage.appendChild(still);
-  var COLS = 7, ROWS = 5;
-  var HOLD_MS = 2800;
-  var current = -1;
-  var timer = null;
-  var paused = false;
-  var busy = false;
-  var currentShards = [];
-
-  function rand(a, b){ return a + Math.random() * (b - a); }
-
-  function buildShards(idx){
-    var img = document.querySelector(srcs[idx]);
-    COLS=interfaceMobile.matches?3:7;ROWS=interfaceMobile.matches?2:5;
-    var w = stage.clientWidth, h = stage.clientHeight;
-    var cellW = w / COLS, cellH = h / ROWS;
-    var BLEED = 1;
-    var shards = [];
-    for(var r = 0; r < ROWS; r++){
-      for(var c = 0; c < COLS; c++){
-        var el = document.createElement('div');
-        el.className = 'iface-shard';
-        var left = c * cellW;
-        var top = r * cellH;
-        el.style.width = (cellW + BLEED) + 'px';
-        el.style.height = (cellH + BLEED) + 'px';
-        el.style.left = left + 'px';
-        el.style.top = top + 'px';
-        el.style.backgroundImage = 'url(' + img.src + ')';
-        el.style.backgroundSize = w + 'px ' + h + 'px';
-        el.style.backgroundPosition = (-left) + 'px ' + (-top) + 'px';
-
-        var fromX = rand(-1, 1) * w * (interfaceMobile.matches?.2:rand(0.6,1.4));
-        var fromY = rand(-1, 1) * h * (interfaceMobile.matches?.2:rand(0.6,1.4));
-        var fromRot = interfaceMobile.matches?rand(-8,8):rand(-50,50);
-        var fromScale = interfaceMobile.matches?.9:rand(0.3,.7);
-        el.style.transform = 'translate(' + fromX + 'px,' + fromY + 'px) rotate(' + fromRot + 'deg) scale(' + fromScale + ')';
-        el.dataset.delay = (Math.random() * (interfaceMobile.matches?.1:.23)).toFixed(3);
-        stage.appendChild(el);
-        shards.push(el);
-      }
-    }
-    return shards;
-  }
-
-  function assemble(idx){
-    var shards = buildShards(idx);
-    currentShards = shards;
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){
-        shards.forEach(function(el){
-          el.style.transitionDelay = el.dataset.delay + 's';
-          el.classList.add('assembled');
-        });
-      });
+  function render(){
+    cards.forEach(function(c, i){
+      var p = (i - cur + n) % n;
+      c.setAttribute('data-pos', p);
+      c.setAttribute('aria-hidden', p ? 'true' : 'false');
     });
-    var maxDelay = 230;
-    setTimeout(function(){
-      if(flash){
-        flash.classList.remove('pulse');
-        void flash.offsetWidth;
-        flash.classList.add('pulse');
-      }
-    }, maxDelay + 430);
-  }
-
-  function scatterOut(shards, cb){
-    shards.forEach(function(el, i){
-      var toX = rand(-1, 1) * stage.clientWidth * (interfaceMobile.matches?.15:rand(.5,1.2));
-      var toY = rand(-1, 1) * stage.clientHeight * (interfaceMobile.matches?.15:rand(.5,1.2));
-      var toRot = interfaceMobile.matches?rand(-8,8):rand(-40,40);
-      el.style.transitionDelay = (Math.random() * 0.1).toFixed(3) + 's';
-      el.classList.remove('assembled');
-      el.classList.add('scattering');
-      el.style.transform = 'translate(' + toX + 'px,' + toY + 'px) rotate(' + toRot + 'deg) scale(.5)';
-    });
-    setTimeout(function(){
-      shards.forEach(function(el){ if(el.parentNode) el.parentNode.removeChild(el); });
-      cb();
-    }, 410);
-  }
-
-  function render(idx){
-    if(busy || idx === current) return;
-    if(motionQuery.matches){
-      currentShards.forEach(function(el){el.remove();});currentShards=[];
-      var source=document.querySelector(srcs[idx]);
-      still.src=source.src;still.alt=source.alt;still.style.display='block';
-      indexBtns.forEach(function(b,i){b.classList.toggle('active',i===idx);b.setAttribute('aria-selected',String(i===idx));});
-      panels.forEach(function(p,i){p.classList.toggle('active',i===idx);p.classList.toggle('in',i===idx);});
-      current=idx;return;
-    }
-    still.style.display='none';
-    busy = true;
-
-    indexBtns.forEach(function(b, i){
-      b.classList.toggle('active', i === idx);
-      b.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+    tabs.forEach(function(t, i){
+      var on = i === cur;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
     panels.forEach(function(p, i){
       p.classList.remove('in');
-      p.classList.toggle('active', i === idx);
+      p.classList.toggle('active', i === cur);
     });
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){
-        if(panels[idx]) panels[idx].classList.add('in');
-      });
-    });
-    if(glow) glow.style.transform = 'translateX(' + (glowPositions[idx] || '0') + ')';
-    current = idx;
-
-    if(currentShards.length){
-      scatterOut(currentShards, function(){
-        assemble(idx);
-        busy = false;
-      });
-    } else {
-      assemble(idx);
-      busy = false;
-    }
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ if(panels[cur]) panels[cur].classList.add('in'); }); });
+    var g = document.getElementById('iface-glow');
+    if(g) g.style.setProperty('--gi', cur);
   }
-
-  function next(){
-    render((current + 1) % srcs.length);
-    restart();
-  }
-
+  function select(i){ cur = (i + n) % n; render(); restart(); }
   function restart(){
     if(timer) clearTimeout(timer);
-    if(paused || userPaused || !interfaceVisible || motionQuery.matches || document.hidden) return;
-    timer = setTimeout(next, interfaceMobile.matches?5000:HOLD_MS);
+    if(reduce.matches || hovering || !seen || document.hidden) return;
+    timer = setTimeout(function(){ select(cur + 1); }, 4200);
   }
-
-  indexBtns.forEach(function(b, i){
-    b.addEventListener('click', function(){ if(interfaceMobile.matches)userPaused=true;render(i);restart(); });
-  });
-
-  var wrap = document.querySelector('.iface-split');
-  if(wrap){
-    wrap.addEventListener('mouseenter', function(){ if(interfaceMobile.matches)return;paused = true; if(timer) clearTimeout(timer); });
-    wrap.addEventListener('mouseleave', function(){ if(interfaceMobile.matches)return;paused = false; restart(); });
-  }
-
+  tabs.forEach(function(t, i){ t.addEventListener('click', function(){ select(i); }); });
+  cards.forEach(function(c, i){ c.addEventListener('click', function(){ if(i !== cur) select(i); }); });
+  root.addEventListener('mouseenter', function(){ hovering = true; if(timer) clearTimeout(timer); });
+  root.addEventListener('mouseleave', function(){ hovering = false; restart(); });
+  document.addEventListener('visibilitychange', restart);
   var sect = document.getElementById('interface');
   if(sect && 'IntersectionObserver' in window){
-    new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        interfaceVisible=e.isIntersecting;
-        if(e.isIntersecting){ if(!paused) restart(); }
-        else { if(timer) clearTimeout(timer); }
-      });
-    }, {threshold:.2}).observe(sect);
+    new IntersectionObserver(function(es){ seen = es[0].isIntersecting; if(seen) restart(); else if(timer) clearTimeout(timer); }, {threshold:.25}).observe(sect);
   }
-
-  document.addEventListener('visibilitychange',restart);
-  function start(){
-    render(0);
-    restart();
+  if(visual && tilt && fine.matches && !reduce.matches){
+    var raf = 0, nx = 0, ny = 0;
+    var apply = function(){ raf = 0; tilt.style.setProperty('--ry', (nx * 4).toFixed(2) + 'deg'); tilt.style.setProperty('--rx', (-ny * 3).toFixed(2) + 'deg'); };
+    visual.addEventListener('pointermove', function(e){
+      var r = visual.getBoundingClientRect();
+      nx = (e.clientX - r.left) / r.width - 0.5; ny = (e.clientY - r.top) / r.height - 0.5;
+      if(!raf) raf = requestAnimationFrame(apply);
+    }, {passive:true});
+    visual.addEventListener('pointerleave', function(){ nx = ny = 0; if(!raf) raf = requestAnimationFrame(apply); });
   }
-  motionQuery.addEventListener('change',function(){if(timer)clearTimeout(timer);busy=false;var idx=Math.max(0,current);current=-1;render(idx);restart();});
-  if(interfaceMobile.matches || motionQuery.matches || document.querySelector(srcs[0]).complete){
-    start();
-  } else {
-    document.querySelector(srcs[0]).addEventListener('load', start, {once:true});
-  }
-
-  window.addEventListener('resize', function(){
-    currentShards.forEach(function(el){ if(el.parentNode) el.parentNode.removeChild(el); });
-    currentShards = [];
-    var idx = Math.max(0,current);
-    current = -1;
-    render(idx);
-  });
+  render();
 })();
 </script>
 
@@ -2749,16 +2183,26 @@ document.querySelectorAll('[data-r]').forEach(el=>io.observe(el));
 (function(){
   var el = document.getElementById('dc-member-count');
   var label = document.querySelector('.dc-stat-label');
+  var tot = document.getElementById('dc-total-count');
+  var wrap = document.getElementById('dc-members-wrap');
   if(!el) return;
-  fetch('https://discord.com/api/guilds/1431422714672840746/widget.json')
+  function show(online, total){
+    if(typeof online === 'number'){ el.textContent = online; if(label) label.textContent = 'online now'; }
+    if(typeof total === 'number' && tot && wrap){ tot.textContent = total; wrap.hidden = false; }
+  }
+  /* public invite endpoint gives total + online; the widget feed is the fallback for online only */
+  fetch('https://discord.com/api/v10/invites/AcsHvGAqG2?with_counts=true')
     .then(function(r){ return r.json(); })
-    .then(function(data){
-      if(data && typeof data.presence_count === 'number'){
-        el.textContent = data.presence_count;
-        if(label) label.textContent = 'online now';
-      }
+    .then(function(d){
+      if(d && typeof d.approximate_member_count === 'number'){ show(d.approximate_presence_count, d.approximate_member_count); return; }
+      throw new Error('no counts');
     })
-    .catch(function(){ /* leave placeholder on failure */ });
+    .catch(function(){
+      return fetch('https://discord.com/api/guilds/1431422714672840746/widget.json')
+        .then(function(r){ return r.json(); })
+        .then(function(d){ if(d && typeof d.presence_count === 'number') show(d.presence_count); });
+    })
+    .catch(function(){ var st=document.querySelector('.dl-discord-stat'); if(st && el.textContent.trim()==='—') st.hidden=true; });
 })();
 </script>
 
