@@ -265,8 +265,8 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
   .ham{display:flex}
 }
 </style>
-<link rel="stylesheet" href="/assets/hero.47aaf5a9.css">
-<script defer src="/assets/site.4e5943ab.js"></script>
+<link rel="stylesheet" href="/assets/hero.191461b3.css">
+<script defer src="/assets/site.3ba5b5f9.js"></script>
 <style>
 .cta{display:inline-flex;align-items:center;gap:9px;padding:15px 28px;border-radius:9px;font-weight:700;font-size:.95rem;transition:transform .2s,filter .2s,background .2s,border-color .2s,box-shadow .2s}
 .cta-main{background:var(--sig);color:#04140a;box-shadow:0 0 0 0 rgba(57,255,20,.5);position:relative}
@@ -1229,7 +1229,7 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
     <div class="spacer"></div>
     <div class="topnav" id="topnav">
       <span class="nav-indicator" id="nav-indicator" aria-hidden="true"></span>
-      <a href="#demo">Demo</a>
+      <a href="#demo">Guide</a>
       <a href="#whatis">Overview</a>
       <a href="#interface">Interface</a>
       <a href="#setup">How It Works</a>
@@ -1291,9 +1291,9 @@ h1,h2,h3{font-family:var(--sans);font-weight:800;letter-spacing:-.02em;line-heig
   <div class="demo-sprockets right" aria-hidden="true"></div>
   <div class="w" style="position:relative;z-index:1;">
     <div class="sec-head center" data-r id="demo-sec-head">
-      <p class="sec-kicker center"><span class="ln"></span>Watch the demo<span class="ln"></span></p>
-      <h2 id="demo-heading">See Parrot Replay in action</h2>
-      <p>See it in action in the first 30 seconds, then follow along as we set everything up.</p>
+      <p class="sec-kicker center"><span class="ln"></span>Setup guide<span class="ln"></span></p>
+      <h2 id="demo-heading">Watch the <span class="accent">setup guide</span></h2>
+      <p>See Parrot Replay in action in the first 30 seconds, then follow along as we set everything up.</p>
     </div>
 
     <div class="demo-embed-wrap" data-r>
@@ -1983,29 +1983,6 @@ function loadYT(){const f=document.getElementById('yt-facade');if(!f)return;cons
     obs.observe(wrap);
   } else {
     wrap.classList.add('spin-in');
-  }
-})();
-
-(function(){
-  var h2 = document.getElementById('demo-heading');
-  var head = document.getElementById('demo-sec-head');
-  if(!h2 || !head) return;
-  var words = h2.textContent.split(' ');
-  h2.innerHTML = words.map(function(w, i){
-    var inner = (w === 'Parrot' || w === 'Replay') ? '<span class="accent">' + w + '</span>' : w;
-    return '<span class="dw" style="transition-delay:' + (i * 0.07).toFixed(2) + 's">' + inner + '</span>';
-  }).join(' ');
-
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){
-          head.classList.add('demo-in');
-        }
-      });
-    }, {threshold:.4}).observe(head);
-  } else {
-    head.classList.add('demo-in');
   }
 })();
 
