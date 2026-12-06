@@ -448,3 +448,42 @@
     });
   });
 })();
+
+/* Phones only (CSS decides): long sections fold behind a Show/Hide button. The text stays in the page, so
+   search, screen readers and the no-JS page are unaffected. Without this script nothing is ever folded. */
+(function () {
+  'use strict';
+  try {
+    var ids = ['benefits', 'expectations', 'who'];
+    var secs = [];
+    ids.forEach(function (id) {
+      var s = document.getElementById(id);
+      var head = s && s.querySelector('.sec-head');
+      if (!s || !head || !head.parentNode) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'm-more';
+      b.setAttribute('aria-expanded', 'false');
+      b.textContent = 'Show details';
+      b.addEventListener('click', function () {
+        var open = s.classList.toggle('m-open');
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        b.textContent = open ? 'Hide details' : 'Show details';
+      });
+      head.parentNode.insertBefore(b, head.nextSibling);
+      s.classList.add('m-fold');
+      secs.push([s, b]);
+    });
+    function openFor(hash) {
+      if (!hash || hash.length < 2) return;
+      var t = null;
+      try { t = document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return; }
+      if (!t) return;
+      secs.forEach(function (p) {
+        if (p[0] !== t && p[0].contains(t) && !p[0].classList.contains('m-open')) { p[1].click(); t.scrollIntoView(); }
+      });
+    }
+    openFor(location.hash);
+    window.addEventListener('hashchange', function () { openFor(location.hash); });
+  } catch (e) { /* page stays fully visible */ }
+})();
