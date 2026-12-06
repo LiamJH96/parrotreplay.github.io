@@ -1,0 +1,113 @@
+/* Parrot Replay creator partner page: motion and interaction states. Load after creators.css.
+   Nothing is hidden unless creators-motion.js has added html.cm-js / html.motion-ready. */
+
+/* in-page links: keep section headings clear of the fixed nav on small screens */
+main section[id]{scroll-margin-top:max(0px,calc(88px - var(--sec-pad,0px)))}
+.cm-target:focus{outline:none}
+.cm-rel{position:relative}
+
+/* ===== FAQ: open by default (no JS); collapses only once the script is bound ===== */
+.fq-a,.fq-a.open{display:grid;grid-template-rows:1fr;max-height:none}
+.fq-answer-inner{min-height:0;overflow:hidden}
+html.cm-js .fq-a{grid-template-rows:0fr;visibility:hidden}
+html.cm-js .fq-a.open{grid-template-rows:1fr;visibility:visible}
+html.cm-faq-anim .fq-a{transition:grid-template-rows .42s cubic-bezier(.16,1,.3,1),visibility 0s linear .42s}
+html.cm-faq-anim .fq-a.open{transition:grid-template-rows .42s cubic-bezier(.16,1,.3,1),visibility 0s}
+html.cm-faq-anim .fq-a .fq-answer-inner{opacity:0;transform:translate3d(0,-6px,0);transition:opacity .25s ease,transform .42s cubic-bezier(.16,1,.3,1)}
+html.cm-faq-anim .fq-a.open .fq-answer-inner{opacity:1;transform:none;transition-delay:.08s}
+
+/* ===== reveals: rise in once, staggered ===== */
+html.motion-ready .cm-item:not(.cm-in){opacity:0}
+html.motion-ready .cm-item.cm-in:not(.cm-done){animation:cm-rise .8s cubic-bezier(.16,1,.3,1) var(--cm-d,0ms) backwards}
+@keyframes cm-rise{from{opacity:0;transform:translate3d(0,30px,0) scale(.975)}}
+
+/* ghost words: a slow fade to whatever opacity the page gives them; they never move */
+html.motion-ready .cm-ghost:not(.cm-in){opacity:0}
+html.motion-ready .cm-ghost.cm-in:not(.cm-done){animation:cm-fade 1.6s ease-out backwards}
+@keyframes cm-fade{from{opacity:0}}
+
+/* ===== headings: words rise out of a mask, accent words get a drawn underline ===== */
+html.motion-ready .cm-w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:.06em .05em .18em;margin:-.06em -.05em -.18em}
+html.motion-ready .cm-wi{display:inline-block;position:relative;transform:translate3d(0,115%,0) skewY(6deg);transform-origin:0 100%;
+  transition:transform 1s cubic-bezier(.16,1,.3,1) calc(var(--cm-d,0ms) + var(--i,0)*70ms)}
+html.motion-ready .cm-in .cm-wi{transform:none}
+.cm-wi.cm-u::after{content:'';position:absolute;left:.02em;right:.02em;bottom:.01em;height:max(3px,.055em);border-radius:2px;
+  background:linear-gradient(90deg,#39ff14,rgba(57,255,20,.35));-webkit-text-fill-color:initial;transform-origin:0 50%;pointer-events:none}
+html.motion-ready .cm-wi.cm-u::after{transform:scaleX(0);transition:transform .9s cubic-bezier(.65,0,.2,1) calc(var(--cm-d,0ms) + var(--i,0)*70ms + .65s)}
+html.motion-ready .cm-in .cm-wi.cm-u::after{transform:scaleX(1)}
+html.motion-ready .cm-head.cm-done .cm-w{overflow:visible}
+html.motion-ready .cm-head.cm-done .cm-wi,html.motion-ready .cm-head.cm-done .cm-wi::after{transition:none}
+
+/* ===== process flow: numbers light in turn and each card's top line draws across ===== */
+html.motion-ready .cm-step .step-n{opacity:.4;transform:translate3d(0,5px,0);transition:opacity .45s ease,transform .55s cubic-bezier(.16,1,.3,1)}
+html.motion-ready .cm-step.is-lit .step-n{opacity:1;transform:none}
+html.motion-ready .cm-step::after{height:2px;transform:scaleX(0);transform-origin:0 50%;transition:transform .55s cubic-bezier(.45,0,.2,1)}
+html.motion-ready .cm-step.is-lit::after{transform:none}
+
+/* ===== the hero's edge squares drift slowly, only while the hero is on screen ===== */
+html.motion-ready .px i{animation:cm-bob 7s ease-in-out infinite alternate paused}
+html.motion-ready .px.cm-live i{animation-play-state:running}
+html.motion-ready .px i:nth-child(2n){animation-duration:9.5s;animation-delay:-3s}
+html.motion-ready .px i:nth-child(3n){animation-duration:11s;animation-delay:-6s}
+@keyframes cm-bob{from{transform:translate3d(0,14px,0);opacity:.55}to{transform:translate3d(0,-22px,0);opacity:1}}
+
+/* ===== hovers (mouse / trackpad): cards lift a touch. Uses translate, so it never fights the reveal transform ===== */
+@media(hover:hover) and (pointer:fine){
+  html.motion-ready [data-spot]:not(.terms){transition:translate .35s cubic-bezier(.16,1,.3,1),border-color .3s ease}
+  html.motion-ready [data-spot]:not(.terms):hover{translate:0 -3px}
+  html.motion-ready [data-spot]:not(.card-lit):hover{border-color:rgba(57,255,20,.34)}
+}
+
+/* split headings draw their own underline in place of the static one */
+html.motion-ready [data-words] .accent{background:none}
+
+[data-count]{font-variant-numeric:tabular-nums}
+
+/* ===== copy feedback ===== */
+button[data-copy]{touch-action:manipulation}
+button[data-copy].is-copied{border-color:#39ff14}
+html.motion-ready button[data-copy].is-copied{animation:cm-pop .4s cubic-bezier(.16,1,.3,1)}
+@keyframes cm-pop{40%{transform:scale(.965)}}
+html.motion-ready [data-copy-status].is-shown{animation:cm-status .35s ease-out}
+@keyframes cm-status{from{opacity:0;transform:translate3d(0,5px,0)}}
+
+/* ===== drifting edge pixels ===== */
+.cm-px{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 140px,#000 calc(100% - 140px),transparent 100%);
+  mask-image:linear-gradient(180deg,transparent 0,#000 140px,#000 calc(100% - 140px),transparent 100%)}
+.cm-px i{position:absolute;display:block;background:rgba(57,255,20,.5);opacity:0;animation:cm-drift var(--dur,11s) linear var(--dl,0s) infinite;animation-play-state:paused}
+.cm-px i.h{background:none;border:1px solid rgba(57,255,20,.45)}
+.cm-live>.cm-px i{animation-play-state:running}
+@keyframes cm-drift{0%{transform:translate3d(0,40px,0);opacity:0}18%{opacity:.6}45%{opacity:.25}65%{opacity:.5}100%{transform:translate3d(0,-170px,0);opacity:0}}
+
+/* ===== pointer spotlight (injected only for fine pointers) ===== */
+.cm-spot{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;margin:0!important;padding:0!important}
+.cm-spot.on{opacity:1}
+.cm-spot i{position:absolute;left:-180px;top:-180px;width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(57,255,20,.1),rgba(57,255,20,.03) 55%,transparent)}
+
+@media(max-width:900px){
+  html.motion-ready .cm-item.cm-in:not(.cm-done){animation-name:cm-rise-m;animation-duration:.6s}
+  html.motion-ready .cm-wi{transform:translate3d(0,115%,0);transition-duration:.75s}
+  html.motion-ready .cm-in .cm-wi{transform:none}
+}
+@keyframes cm-rise-m{from{opacity:0;transform:translate3d(0,18px,0)}}
+
+/* reduced motion: the script adds no motion; this also covers the setting changing mid-visit */
+@media(prefers-reduced-motion:reduce){
+  .cm-px,.cm-spot{display:none}
+  html.motion-ready [data-spot]:hover{translate:none}
+  html.cm-faq-anim .fq-a,html.cm-faq-anim .fq-a.open,html.cm-faq-anim .fq-a .fq-answer-inner{transition:none}
+  html.cm-js button[data-copy].is-copied,[data-copy-status].is-shown{animation:none}
+}
+
+@media print{
+  .cm-px,.cm-spot{display:none!important}
+  html .fq-a,html.cm-js .fq-a{grid-template-rows:1fr!important;visibility:visible!important;transition:none!important}
+  html .fq-answer-inner,html.cm-faq-anim .fq-a .fq-answer-inner{opacity:1!important;transform:none!important;overflow:visible!important}
+  html .cm-item,html .cm-ghost,html .cm-step .step-n{opacity:1!important;animation:none!important;transition:none!important}
+  html .cm-item,html .cm-step .step-n{transform:none!important}
+  html .cm-w{overflow:visible!important}
+  html .cm-wi{transform:none!important;transition:none!important}
+  html .cm-wi::after,html .cm-step::before{transform:none!important;transition:none!important}
+}
